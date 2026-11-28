@@ -1,191 +1,615 @@
 # Admin système : flashcards des §1-4
 
-81 cartes simples + 3 cartes à trous, tirées de `cours_administration_systeme.md` §1 à §4.
+Tirées de `cours_administration_systeme.md`, §1 à §4 (shell, manuel, arborescence, types de fichiers).
 
-| # | Question | Réponse | Source |
-|---|---|---|---|
-| 1 | Le shell est simultanément combien de choses (rôles) ? | 3 : interface noyau, REPL, langage de script | §1 Le Shell |
-| 2 | Pourquoi « shell » (coquille) comme interface noyau ? | C'est une coquille qui entoure le noyau (kernel), comme dans une noix | §1 Le Shell |
-| 3 | Que signifie REPL ? | Read–Eval–Print Loop : interpréteur de commandes interactif | §1 Le Shell |
-| 4 | Quel sigle désigne une Read–Eval–Print Loop ? | REPL | §1 Le Shell |
-| 5 | Quelle ligne commence un script shell bash ? | #!/bin/bash | §1 Le Shell |
-| 6 | Cite 3 variantes de shell données par le cours. | Par ex. bash, zsh, dash (aussi ksh, csh, busybox ash) | §1 Le Shell |
-| 7 | D'où vient le nom tar ? | Tape ARchiver | §1 Pourquoi l'anglais |
-| 8 | D'où vient le nom /etc ? | Editable Text Config. | §1 Pourquoi l'anglais |
-| 9 | D'où vient le nom /usr ? | UNIX System Resources | §1 Pourquoi l'anglais |
-| 10 | D'où vient le nom lsblk ? | LiSt BLocK devices | §1 Pourquoi l'anglais |
-| 11 | D'où vient le nom mkfs ? | MaKe FileSystem | §1 Pourquoi l'anglais |
-| 12 | D'où vient le nom pwd ? | Print Working Dir. | §1 Pourquoi l'anglais |
-| 13 | Quel est le remplaçant de CHS ? | LBA | §1 Évolutions |
-| 14 | Quel est le remplaçant de MBR ? | GPT | §1 Évolutions |
-| 15 | Quel est le remplaçant de BIOS ? | UEFI | §1 Évolutions |
-| 16 | Quel est le remplaçant de sysV init ? | systemd | §1 Évolutions |
-| 17 | Quels outils remplacent ifconfig/netstat ? | ip/ss | §1 Évolutions |
-| 18 | Quel est le remplaçant d'iptables ? | nftables | §1 Évolutions |
-| 19 | Quel encodage remplace ISO-8859 ? | UTF-8 | §1 Évolutions |
-| 20 | Commande pour le manuel de passwd en section 5 ? | man 5 passwd | §2 Usage de base |
-| 21 | Commande pour chercher un mot clef dans les manuels ? | man -k <mot_clef> (= apropos) | §2 Usage de base |
-| 22 | À quoi sert man -a random ? | Afficher toutes les sections disponibles pour random | §2 Usage de base |
-| 23 | Section 1 du manuel ? | Programmes exécutables | §2 Sections |
-| 24 | Section 2 du manuel ? | Appels système | §2 Sections |
-| 25 | Section 3 du manuel ? | Bibliothèques | §2 Sections |
-| 26 | Section 4 du manuel ? | Fichiers spéciaux (/dev/) | §2 Sections |
-| 27 | Section 5 du manuel ? | Fichiers de configuration | §2 Sections |
-| 28 | Section 7 du manuel ? | Notions générales | §2 Sections |
-| 29 | Section 8 du manuel ? | Commandes root | §2 Sections |
-| 30 | Dans quelle section du manuel sont les fichiers de configuration ? | 5 | §2 Sections |
-| 31 | Dans quelle section du manuel sont les appels système ? | 2 | §2 Sections |
-| 32 | Différence entre man passwd et man 5 passwd ? | Section 1 : la commande passwd · section 5 : le fichier de configuration passwd | §2 Astuce examen |
-| 33 | Dans less, aller au début / à la fin ? | g / G | §2 Navigation dans less |
-| 34 | Dans less, rechercher un motif ? | /motif | §2 Navigation dans less |
-| 35 | Dans less, occurrence suivante / précédente ? | n / N | §2 Navigation dans less |
-| 36 | Combien de couches dans le modèle de l'arborescence ? | 4 | §3 Modèle en 4 couches |
-| 37 | Couche 1 du modèle ? | Arborescence (navigation, liens, droits) | §3 Modèle en 4 couches |
-| 38 | Couche 2 du modèle ? | Filesystem (inodes, montage) | §3 Modèle en 4 couches |
-| 39 | Couche 3 du modèle ? | Block devices (disques, partitions, LVM, LUKS) | §3 Modèle en 4 couches |
-| 40 | Couche 4 du modèle ? | Matériel (le disque physique réel) | §3 Modèle en 4 couches |
-| 41 | À quelle couche appartiennent mkfs, mount, stat, df ? | Couche 2 — Filesystem | §3 Modèle en 4 couches |
-| 42 | À quelle couche appartiennent lsblk, parted, cryptsetup ? | Couche 3 — Block devices | §3 Modèle en 4 couches |
-| 43 | Quelle page de manuel décrit la hiérarchie des répertoires (FHS) ? | man 7 hier (ou man 7 file-hierarchy) | §3 FHS |
-| 44 | Contenu de /etc ? | Fichiers de configuration système | §3 FHS |
-| 45 | Où sont les fichiers de configuration système ? | /etc | §3 FHS |
-| 46 | Contenu de /home ? | Répertoires personnels des utilisateurs | §3 FHS |
-| 47 | Où est le HOME de root ? | /root | §3 FHS |
-| 48 | Contenu de /dev ? | Fichiers de périphériques | §3 FHS |
-| 49 | Contenu de /run ? | Sockets, PID files (volatil) | §3 FHS |
-| 50 | Contenu de /var ? | Données variables (logs, mail…) | §3 FHS |
-| 51 | Contenu de /proc ? | Pseudo-fs, infos processus | §3 FHS |
-| 52 | Par quoi commence un chemin absolu ? | Par / | §3 Chemins |
-| 53 | Que désignent . , .. et ~ ? | . = répertoire courant, .. = parent, ~ = HOME de l'user | §3 Chemins |
-| 54 | Commande pour trouver les fichiers réguliers vides sous le répertoire courant ? | find . -type f -empty | §3 Commandes de navigation |
-| 55 | Commande pour trouver sous /home les fichiers modifiables par « other » ? | find /home -perm /o+w | §3 Commandes de navigation |
-| 56 | Commande pour chercher les fichiers .log sous /var ? | find /var -name "*.log" | §3 Commandes de navigation |
-| 57 | Combien de types de fichiers Unix dans le cours ? | 7 | §4 Les 7 types |
-| 58 | Type de fichier noté - dans ls -l ? | Fichier régulier | §4 Les 7 types |
-| 59 | Type de fichier noté d ? | Répertoire | §4 Les 7 types |
-| 60 | Type de fichier noté l ? | Lien symbolique | §4 Les 7 types |
-| 61 | Type de fichier noté p ? | Tube nommé (IPC unidirectionnel) | §4 Les 7 types |
-| 62 | Type de fichier noté s ? | Socket (IPC bidirectionnel) | §4 Les 7 types |
-| 63 | Type de fichier noté b ? | Périphérique bloc (disque, partition, clef USB…) | §4 Les 7 types |
-| 64 | Type de fichier noté c ? | Périphérique caractère (souris, terminal, mémoire…) | §4 Les 7 types |
-| 65 | Lettre de type d'un périphérique bloc ? | b | §4 Les 7 types |
-| 66 | Lettre de type d'un tube nommé ? | p | §4 Les 7 types |
-| 67 | Différence tube nommé / socket ? | Tube nommé : IPC unidirectionnel · socket : IPC bidirectionnel | §4 Les 7 types |
-| 68 | Que contient un répertoire ? | Des paires (nom, inode) | §4 Les 7 types |
-| 69 | Comportement de /dev/null ? | Absorbe tout ce qu'on lui écrit | §4 /dev/ |
-| 70 | Comportement de /dev/zero ? | Génère des octets nuls à l'infini | §4 /dev/ |
-| 71 | Comportement de /dev/full ? | Simule un disque plein | §4 /dev/ |
-| 72 | Différence /dev/random et /dev/urandom ? | random : entropie matérielle · urandom : pseudo-aléatoire, plus rapide | §4 /dev/ |
-| 73 | Que contient un lien symbolique ? | Un chemin (pointeur vers un chemin, comme un raccourci) | §4 Liens |
-| 74 | Que devient un lien symbolique si sa cible est supprimée ? | Un lien cassé (broken link) | §4 Liens |
-| 75 | Vers quoi pointe un lien physique ? | Le même inode (nouvelle entrée de répertoire) | §4 Liens |
-| 76 | Quand un fichier avec des liens physiques est-il vraiment supprimé ? | Quand son nombre de liens tombe à 0 | §4 Liens |
-| 77 | cp source dest : quel inode a dest ? | Un nouvel inode (copie) | §4 Examen |
-| 78 | Deux commandes pour créer un lien physique ? | cp -l ou ln | §4 Examen |
-| 79 | Commande pour créer un lien symbolique ? | ln -s | §4 Examen |
-| 80 | Commande pour afficher la cible d'un lien symbolique ? | readlink lien | §4 Liens |
-| 81 | Comment file détermine le type d'un fichier ? | Par magic number | §4 Liens |
-| 82 | Il est plus important de comprendre les [concepts] que la [syntaxe] d'un outil particulier. | *(carte à trous)* | §1 Principe fondamental |
-| 83 | Sous Unix, presque tout est [fichier]. | *(carte à trous)* | §4 |
-| 84 | ln -s crée un nouveau fichier de type [l] ; ln crée une entrée vers le [même inode]. | *(carte à trous)* | §4 Examen |
+**84 cartes.** Lis la question, réponds dans ta tête, puis clique dessus pour voir la réponse.
 
-## Import dans Anki
+| Section | Cartes |
+|---|---|
+| [§1 Introduction et shell](#1-introduction-et-shell) | 20 |
+| [§2 Le manuel (man)](#2-le-manuel-man) | 16 |
+| [§3 Arborescence des répertoires](#3-arborescence-des-répertoires) | 21 |
+| [§4 Types de fichiers Unix](#4-types-de-fichiers-unix) | 27 |
 
-Fichier → Importer, séparateur **Tabulation**. Premier bloc en type **Basique**, second en type **Texte à trous** (Cloze).
 
-```
-Le shell est simultanément combien de choses (rôles) ?	3 : interface noyau, REPL, langage de script	§1 Le Shell
-Pourquoi « shell » (coquille) comme interface noyau ?	C'est une coquille qui entoure le noyau (kernel), comme dans une noix	§1 Le Shell
-Que signifie REPL ?	Read–Eval–Print Loop : interpréteur de commandes interactif	§1 Le Shell
-Quel sigle désigne une Read–Eval–Print Loop ?	REPL	§1 Le Shell
-Quelle ligne commence un script shell bash ?	#!/bin/bash	§1 Le Shell
-Cite 3 variantes de shell données par le cours.	Par ex. bash, zsh, dash (aussi ksh, csh, busybox ash)	§1 Le Shell
-D'où vient le nom tar ?	Tape ARchiver	§1 Pourquoi l'anglais
-D'où vient le nom /etc ?	Editable Text Config.	§1 Pourquoi l'anglais
-D'où vient le nom /usr ?	UNIX System Resources	§1 Pourquoi l'anglais
-D'où vient le nom lsblk ?	LiSt BLocK devices	§1 Pourquoi l'anglais
-D'où vient le nom mkfs ?	MaKe FileSystem	§1 Pourquoi l'anglais
-D'où vient le nom pwd ?	Print Working Dir.	§1 Pourquoi l'anglais
-Quel est le remplaçant de CHS ?	LBA	§1 Évolutions
-Quel est le remplaçant de MBR ?	GPT	§1 Évolutions
-Quel est le remplaçant de BIOS ?	UEFI	§1 Évolutions
-Quel est le remplaçant de sysV init ?	systemd	§1 Évolutions
-Quels outils remplacent ifconfig/netstat ?	ip/ss	§1 Évolutions
-Quel est le remplaçant d'iptables ?	nftables	§1 Évolutions
-Quel encodage remplace ISO-8859 ?	UTF-8	§1 Évolutions
-Commande pour le manuel de passwd en section 5 ?	man 5 passwd	§2 Usage de base
-Commande pour chercher un mot clef dans les manuels ?	man -k <mot_clef> (= apropos)	§2 Usage de base
-À quoi sert man -a random ?	Afficher toutes les sections disponibles pour random	§2 Usage de base
-Section 1 du manuel ?	Programmes exécutables	§2 Sections
-Section 2 du manuel ?	Appels système	§2 Sections
-Section 3 du manuel ?	Bibliothèques	§2 Sections
-Section 4 du manuel ?	Fichiers spéciaux (/dev/)	§2 Sections
-Section 5 du manuel ?	Fichiers de configuration	§2 Sections
-Section 7 du manuel ?	Notions générales	§2 Sections
-Section 8 du manuel ?	Commandes root	§2 Sections
-Dans quelle section du manuel sont les fichiers de configuration ?	5	§2 Sections
-Dans quelle section du manuel sont les appels système ?	2	§2 Sections
-Différence entre man passwd et man 5 passwd ?	Section 1 : la commande passwd · section 5 : le fichier de configuration passwd	§2 Astuce examen
-Dans less, aller au début / à la fin ?	g / G	§2 Navigation dans less
-Dans less, rechercher un motif ?	/motif	§2 Navigation dans less
-Dans less, occurrence suivante / précédente ?	n / N	§2 Navigation dans less
-Combien de couches dans le modèle de l'arborescence ?	4	§3 Modèle en 4 couches
-Couche 1 du modèle ?	Arborescence (navigation, liens, droits)	§3 Modèle en 4 couches
-Couche 2 du modèle ?	Filesystem (inodes, montage)	§3 Modèle en 4 couches
-Couche 3 du modèle ?	Block devices (disques, partitions, LVM, LUKS)	§3 Modèle en 4 couches
-Couche 4 du modèle ?	Matériel (le disque physique réel)	§3 Modèle en 4 couches
-À quelle couche appartiennent mkfs, mount, stat, df ?	Couche 2 — Filesystem	§3 Modèle en 4 couches
-À quelle couche appartiennent lsblk, parted, cryptsetup ?	Couche 3 — Block devices	§3 Modèle en 4 couches
-Quelle page de manuel décrit la hiérarchie des répertoires (FHS) ?	man 7 hier (ou man 7 file-hierarchy)	§3 FHS
-Contenu de /etc ?	Fichiers de configuration système	§3 FHS
-Où sont les fichiers de configuration système ?	/etc	§3 FHS
-Contenu de /home ?	Répertoires personnels des utilisateurs	§3 FHS
-Où est le HOME de root ?	/root	§3 FHS
-Contenu de /dev ?	Fichiers de périphériques	§3 FHS
-Contenu de /run ?	Sockets, PID files (volatil)	§3 FHS
-Contenu de /var ?	Données variables (logs, mail…)	§3 FHS
-Contenu de /proc ?	Pseudo-fs, infos processus	§3 FHS
-Par quoi commence un chemin absolu ?	Par /	§3 Chemins
-Que désignent . , .. et ~ ?	. = répertoire courant, .. = parent, ~ = HOME de l'user	§3 Chemins
-Commande pour trouver les fichiers réguliers vides sous le répertoire courant ?	find . -type f -empty	§3 Commandes de navigation
-Commande pour trouver sous /home les fichiers modifiables par « other » ?	find /home -perm /o+w	§3 Commandes de navigation
-Commande pour chercher les fichiers .log sous /var ?	find /var -name "*.log"	§3 Commandes de navigation
-Combien de types de fichiers Unix dans le cours ?	7	§4 Les 7 types
-Type de fichier noté - dans ls -l ?	Fichier régulier	§4 Les 7 types
-Type de fichier noté d ?	Répertoire	§4 Les 7 types
-Type de fichier noté l ?	Lien symbolique	§4 Les 7 types
-Type de fichier noté p ?	Tube nommé (IPC unidirectionnel)	§4 Les 7 types
-Type de fichier noté s ?	Socket (IPC bidirectionnel)	§4 Les 7 types
-Type de fichier noté b ?	Périphérique bloc (disque, partition, clef USB…)	§4 Les 7 types
-Type de fichier noté c ?	Périphérique caractère (souris, terminal, mémoire…)	§4 Les 7 types
-Lettre de type d'un périphérique bloc ?	b	§4 Les 7 types
-Lettre de type d'un tube nommé ?	p	§4 Les 7 types
-Différence tube nommé / socket ?	Tube nommé : IPC unidirectionnel · socket : IPC bidirectionnel	§4 Les 7 types
-Que contient un répertoire ?	Des paires (nom, inode)	§4 Les 7 types
-Comportement de /dev/null ?	Absorbe tout ce qu'on lui écrit	§4 /dev/
-Comportement de /dev/zero ?	Génère des octets nuls à l'infini	§4 /dev/
-Comportement de /dev/full ?	Simule un disque plein	§4 /dev/
-Différence /dev/random et /dev/urandom ?	random : entropie matérielle · urandom : pseudo-aléatoire, plus rapide	§4 /dev/
-Que contient un lien symbolique ?	Un chemin (pointeur vers un chemin, comme un raccourci)	§4 Liens
-Que devient un lien symbolique si sa cible est supprimée ?	Un lien cassé (broken link)	§4 Liens
-Vers quoi pointe un lien physique ?	Le même inode (nouvelle entrée de répertoire)	§4 Liens
-Quand un fichier avec des liens physiques est-il vraiment supprimé ?	Quand son nombre de liens tombe à 0	§4 Liens
-cp source dest : quel inode a dest ?	Un nouvel inode (copie)	§4 Examen
-Deux commandes pour créer un lien physique ?	cp -l ou ln	§4 Examen
-Commande pour créer un lien symbolique ?	ln -s	§4 Examen
-Commande pour afficher la cible d'un lien symbolique ?	readlink lien	§4 Liens
-Comment file détermine le type d'un fichier ?	Par magic number	§4 Liens
-```
+---
 
-```
-Il est plus important de comprendre les {{c1::concepts}} que la {{c2::syntaxe}} d'un outil particulier.	§1 Principe fondamental
-Sous Unix, presque tout est {{c1::fichier}}.	§4
-ln -s crée un nouveau fichier de type {{c1::l}} ; ln crée une entrée vers le {{c2::même inode}}.	§4 Examen
-```
+## §1 Introduction et shell
 
-## Ce que le matériel ne dit pas
+
+### Le Shell
+
+<details><summary><b>1.</b> Le shell est simultanément combien de choses (rôles) ?</summary>
+
+> 3 : interface noyau, REPL, langage de script
+
+</details>
+
+<details><summary><b>2.</b> Pourquoi « shell » (coquille) comme interface noyau ?</summary>
+
+> C'est une coquille qui entoure le noyau (kernel), comme dans une noix
+
+</details>
+
+<details><summary><b>3.</b> Que signifie REPL ?</summary>
+
+> Read–Eval–Print Loop : interpréteur de commandes interactif
+
+</details>
+
+<details><summary><b>4.</b> Quel sigle désigne une Read–Eval–Print Loop ?</summary>
+
+> REPL
+
+</details>
+
+<details><summary><b>5.</b> Quelle ligne commence un script shell bash ?</summary>
+
+> #!/bin/bash
+
+</details>
+
+<details><summary><b>6.</b> Cite 3 variantes de shell données par le cours.</summary>
+
+> Par ex. bash, zsh, dash (aussi ksh, csh, busybox ash)
+
+</details>
+
+
+### Pourquoi l'anglais
+
+<details><summary><b>7.</b> D'où vient le nom tar ?</summary>
+
+> Tape ARchiver
+
+</details>
+
+<details><summary><b>8.</b> D'où vient le nom /etc ?</summary>
+
+> Editable Text Config.
+
+</details>
+
+<details><summary><b>9.</b> D'où vient le nom /usr ?</summary>
+
+> UNIX System Resources
+
+</details>
+
+<details><summary><b>10.</b> D'où vient le nom lsblk ?</summary>
+
+> LiSt BLocK devices
+
+</details>
+
+<details><summary><b>11.</b> D'où vient le nom mkfs ?</summary>
+
+> MaKe FileSystem
+
+</details>
+
+<details><summary><b>12.</b> D'où vient le nom pwd ?</summary>
+
+> Print Working Dir.
+
+</details>
+
+
+### Évolutions
+
+<details><summary><b>13.</b> Quel est le remplaçant de CHS ?</summary>
+
+> LBA
+
+</details>
+
+<details><summary><b>14.</b> Quel est le remplaçant de MBR ?</summary>
+
+> GPT
+
+</details>
+
+<details><summary><b>15.</b> Quel est le remplaçant de BIOS ?</summary>
+
+> UEFI
+
+</details>
+
+<details><summary><b>16.</b> Quel est le remplaçant de sysV init ?</summary>
+
+> systemd
+
+</details>
+
+<details><summary><b>17.</b> Quels outils remplacent ifconfig/netstat ?</summary>
+
+> ip/ss
+
+</details>
+
+<details><summary><b>18.</b> Quel est le remplaçant d'iptables ?</summary>
+
+> nftables
+
+</details>
+
+<details><summary><b>19.</b> Quel encodage remplace ISO-8859 ?</summary>
+
+> UTF-8
+
+</details>
+
+
+### Principe fondamental
+
+<details><summary><b>20.</b> <i>Complète :</i> Il est plus important de comprendre les <code>_____</code> que la <code>_____</code> d'un outil particulier.</summary>
+
+> Il est plus important de comprendre les **concepts** que la **syntaxe** d'un outil particulier.
+
+</details>
+
+
+---
+
+## §2 Le manuel (man)
+
+
+### Usage de base
+
+<details><summary><b>21.</b> Commande pour le manuel de passwd en section 5 ?</summary>
+
+> man 5 passwd
+
+</details>
+
+<details><summary><b>22.</b> Commande pour chercher un mot clef dans les manuels ?</summary>
+
+> man -k &lt;mot_clef&gt; (= apropos)
+
+</details>
+
+<details><summary><b>23.</b> À quoi sert man -a random ?</summary>
+
+> Afficher toutes les sections disponibles pour random
+
+</details>
+
+
+### Sections
+
+<details><summary><b>24.</b> Section 1 du manuel ?</summary>
+
+> Programmes exécutables
+
+</details>
+
+<details><summary><b>25.</b> Section 2 du manuel ?</summary>
+
+> Appels système
+
+</details>
+
+<details><summary><b>26.</b> Section 3 du manuel ?</summary>
+
+> Bibliothèques
+
+</details>
+
+<details><summary><b>27.</b> Section 4 du manuel ?</summary>
+
+> Fichiers spéciaux (/dev/)
+
+</details>
+
+<details><summary><b>28.</b> Section 5 du manuel ?</summary>
+
+> Fichiers de configuration
+
+</details>
+
+<details><summary><b>29.</b> Section 7 du manuel ?</summary>
+
+> Notions générales
+
+</details>
+
+<details><summary><b>30.</b> Section 8 du manuel ?</summary>
+
+> Commandes root
+
+</details>
+
+<details><summary><b>31.</b> Dans quelle section du manuel sont les fichiers de configuration ?</summary>
+
+> 5
+
+</details>
+
+<details><summary><b>32.</b> Dans quelle section du manuel sont les appels système ?</summary>
+
+> 2
+
+</details>
+
+
+### Astuce examen
+
+<details><summary><b>33.</b> Différence entre man passwd et man 5 passwd ?</summary>
+
+> Section 1 : la commande passwd · section 5 : le fichier de configuration passwd
+
+</details>
+
+
+### Navigation dans less
+
+<details><summary><b>34.</b> Dans less, aller au début / à la fin ?</summary>
+
+> g / G
+
+</details>
+
+<details><summary><b>35.</b> Dans less, rechercher un motif ?</summary>
+
+> /motif
+
+</details>
+
+<details><summary><b>36.</b> Dans less, occurrence suivante / précédente ?</summary>
+
+> n / N
+
+</details>
+
+
+---
+
+## §3 Arborescence des répertoires
+
+
+### Modèle en 4 couches
+
+<details><summary><b>37.</b> Combien de couches dans le modèle de l'arborescence ?</summary>
+
+> 4
+
+</details>
+
+<details><summary><b>38.</b> Couche 1 du modèle ?</summary>
+
+> Arborescence (navigation, liens, droits)
+
+</details>
+
+<details><summary><b>39.</b> Couche 2 du modèle ?</summary>
+
+> Filesystem (inodes, montage)
+
+</details>
+
+<details><summary><b>40.</b> Couche 3 du modèle ?</summary>
+
+> Block devices (disques, partitions, LVM, LUKS)
+
+</details>
+
+<details><summary><b>41.</b> Couche 4 du modèle ?</summary>
+
+> Matériel (le disque physique réel)
+
+</details>
+
+<details><summary><b>42.</b> À quelle couche appartiennent mkfs, mount, stat, df ?</summary>
+
+> Couche 2 — Filesystem
+
+</details>
+
+<details><summary><b>43.</b> À quelle couche appartiennent lsblk, parted, cryptsetup ?</summary>
+
+> Couche 3 — Block devices
+
+</details>
+
+
+### FHS
+
+<details><summary><b>44.</b> Quelle page de manuel décrit la hiérarchie des répertoires (FHS) ?</summary>
+
+> man 7 hier (ou man 7 file-hierarchy)
+
+</details>
+
+<details><summary><b>45.</b> Contenu de /etc ?</summary>
+
+> Fichiers de configuration système
+
+</details>
+
+<details><summary><b>46.</b> Où sont les fichiers de configuration système ?</summary>
+
+> /etc
+
+</details>
+
+<details><summary><b>47.</b> Contenu de /home ?</summary>
+
+> Répertoires personnels des utilisateurs
+
+</details>
+
+<details><summary><b>48.</b> Où est le HOME de root ?</summary>
+
+> /root
+
+</details>
+
+<details><summary><b>49.</b> Contenu de /dev ?</summary>
+
+> Fichiers de périphériques
+
+</details>
+
+<details><summary><b>50.</b> Contenu de /run ?</summary>
+
+> Sockets, PID files (volatil)
+
+</details>
+
+<details><summary><b>51.</b> Contenu de /var ?</summary>
+
+> Données variables (logs, mail…)
+
+</details>
+
+<details><summary><b>52.</b> Contenu de /proc ?</summary>
+
+> Pseudo-fs, infos processus
+
+</details>
+
+
+### Chemins
+
+<details><summary><b>53.</b> Par quoi commence un chemin absolu ?</summary>
+
+> Par /
+
+</details>
+
+<details><summary><b>54.</b> Que désignent . , .. et ~ ?</summary>
+
+> . = répertoire courant, .. = parent, ~ = HOME de l'user
+
+</details>
+
+
+### Commandes de navigation
+
+<details><summary><b>55.</b> Commande pour trouver les fichiers réguliers vides sous le répertoire courant ?</summary>
+
+> find . -type f -empty
+
+</details>
+
+<details><summary><b>56.</b> Commande pour trouver sous /home les fichiers modifiables par « other » ?</summary>
+
+> find /home -perm /o+w
+
+</details>
+
+<details><summary><b>57.</b> Commande pour chercher les fichiers .log sous /var ?</summary>
+
+> find /var -name "*.log"
+
+</details>
+
+
+---
+
+## §4 Types de fichiers Unix
+
+
+### Les 7 types
+
+<details><summary><b>58.</b> Combien de types de fichiers Unix dans le cours ?</summary>
+
+> 7
+
+</details>
+
+<details><summary><b>59.</b> Type de fichier noté - dans ls -l ?</summary>
+
+> Fichier régulier
+
+</details>
+
+<details><summary><b>60.</b> Type de fichier noté d ?</summary>
+
+> Répertoire
+
+</details>
+
+<details><summary><b>61.</b> Type de fichier noté l ?</summary>
+
+> Lien symbolique
+
+</details>
+
+<details><summary><b>62.</b> Type de fichier noté p ?</summary>
+
+> Tube nommé (IPC unidirectionnel)
+
+</details>
+
+<details><summary><b>63.</b> Type de fichier noté s ?</summary>
+
+> Socket (IPC bidirectionnel)
+
+</details>
+
+<details><summary><b>64.</b> Type de fichier noté b ?</summary>
+
+> Périphérique bloc (disque, partition, clef USB…)
+
+</details>
+
+<details><summary><b>65.</b> Type de fichier noté c ?</summary>
+
+> Périphérique caractère (souris, terminal, mémoire…)
+
+</details>
+
+<details><summary><b>66.</b> Lettre de type d'un périphérique bloc ?</summary>
+
+> b
+
+</details>
+
+<details><summary><b>67.</b> Lettre de type d'un tube nommé ?</summary>
+
+> p
+
+</details>
+
+<details><summary><b>68.</b> Différence tube nommé / socket ?</summary>
+
+> Tube nommé : IPC unidirectionnel · socket : IPC bidirectionnel
+
+</details>
+
+<details><summary><b>69.</b> Que contient un répertoire ?</summary>
+
+> Des paires (nom, inode)
+
+</details>
+
+
+### /dev/
+
+<details><summary><b>70.</b> Comportement de /dev/null ?</summary>
+
+> Absorbe tout ce qu'on lui écrit
+
+</details>
+
+<details><summary><b>71.</b> Comportement de /dev/zero ?</summary>
+
+> Génère des octets nuls à l'infini
+
+</details>
+
+<details><summary><b>72.</b> Comportement de /dev/full ?</summary>
+
+> Simule un disque plein
+
+</details>
+
+<details><summary><b>73.</b> Différence /dev/random et /dev/urandom ?</summary>
+
+> random : entropie matérielle · urandom : pseudo-aléatoire, plus rapide
+
+</details>
+
+
+### Liens
+
+<details><summary><b>74.</b> Que contient un lien symbolique ?</summary>
+
+> Un chemin (pointeur vers un chemin, comme un raccourci)
+
+</details>
+
+<details><summary><b>75.</b> Que devient un lien symbolique si sa cible est supprimée ?</summary>
+
+> Un lien cassé (broken link)
+
+</details>
+
+<details><summary><b>76.</b> Vers quoi pointe un lien physique ?</summary>
+
+> Le même inode (nouvelle entrée de répertoire)
+
+</details>
+
+<details><summary><b>77.</b> Quand un fichier avec des liens physiques est-il vraiment supprimé ?</summary>
+
+> Quand son nombre de liens tombe à 0
+
+</details>
+
+
+### Examen
+
+<details><summary><b>78.</b> cp source dest : quel inode a dest ?</summary>
+
+> Un nouvel inode (copie)
+
+</details>
+
+<details><summary><b>79.</b> Deux commandes pour créer un lien physique ?</summary>
+
+> cp -l ou ln
+
+</details>
+
+<details><summary><b>80.</b> Commande pour créer un lien symbolique ?</summary>
+
+> ln -s
+
+</details>
+
+
+### Liens
+
+<details><summary><b>81.</b> Commande pour afficher la cible d'un lien symbolique ?</summary>
+
+> readlink lien
+
+</details>
+
+<details><summary><b>82.</b> Comment file détermine le type d'un fichier ?</summary>
+
+> Par magic number
+
+</details>
+
+
+### Types de fichiers Unix
+
+<details><summary><b>83.</b> <i>Complète :</i> Sous Unix, presque tout est <code>_____</code>.</summary>
+
+> Sous Unix, presque tout est **fichier**.
+
+</details>
+
+
+### Examen
+
+<details><summary><b>84.</b> <i>Complète :</i> ln -s crée un nouveau fichier de type <code>_____</code> ; ln crée une entrée vers le <code>_____</code>.</summary>
+
+> ln -s crée un nouveau fichier de type **l** ; ln crée une entrée vers le **même inode**.
+
+</details>
+
+
+---
+
+## Ce que le cours ne dit pas
 
 - **La section 6 du manuel** n'apparaît pas dans le tableau des sections (il passe de 5 à 7).
 - **`/tmp` et `/usr`** : le cours les liste sans rien en dire de plus que « temporaires » et « UNIX System Resources ». Je n'ai donc pas fait de carte sur ce qu'ils contiennent.
 - **« Inode »** est utilisé ici mais défini seulement au §6 : cartes à venir avec les §5-7.
 - Ce `.md` est un **résumé généré** à partir des documents du cours 2025-2026 (dernière ligne du fichier). Pour le détail, vois les PDF : `08-10-2025/CM/slides.arborescence.pdf`, `25-09-2025/CM/demo.man.pdf`, `25-09-2025/CM/slides.introduction_sysadmin.pdf`.
+
+
+---
+
+## Importer dans Anki
+
+Les cartes sont aussi dans deux fichiers prêts à importer, à côté de celui-ci :
+
+- [`Cartes_S1-4_anki.txt`](Cartes_S1-4_anki.txt) : les cartes question/réponse, à importer en type **Basique** ;
+- [`Cartes_S1-4_anki_trous.txt`](Cartes_S1-4_anki_trous.txt) : les cartes à trous, à importer en type **Texte à trous**.
+
+Dans Anki : **Fichier → Importer**, choisis le fichier, puis vérifie que le séparateur est **Tabulation** et le type de note.

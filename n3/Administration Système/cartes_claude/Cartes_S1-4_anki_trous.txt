@@ -1,0 +1,5 @@
+#separator:tab
+#html:false
+Il est plus important de comprendre les {{c1::concepts}} que la {{c2::syntaxe}} d'un outil particulier.	§1 Principe fondamental
+Sous Unix, presque tout est {{c1::fichier}}.	§4
+ln -s crée un nouveau fichier de type {{c1::l}} ; ln crée une entrée vers le {{c2::même inode}}.	§4 Examen

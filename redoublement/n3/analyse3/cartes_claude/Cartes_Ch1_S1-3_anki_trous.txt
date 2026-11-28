@@ -1,0 +1,5 @@
+#separator:tab
+#html:false
+sup F = le plus petit des {{c1::majorants}}.	§2.4
+Toute partie non vide de ℕ a un {{c1::plus petit élément}} : principe du {{c2::bon ordre}}, équivalent à la récurrence.	§2.3
+ℝ = ℚ « sans {{c1::trous}} » : tout vient de la propriété de la {{c2::borne supérieure}}.	§3.1 💡
