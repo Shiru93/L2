@@ -24,7 +24,7 @@ gcc -Wall -Wvla -std=c99 -g prog.c -o prog
 
 | Option | Rôle |
 |---|---|
-| `-Wall` | avertissements courants ; le code doit compiler **sans aucun** |
+| `-Wall` | active les avertissements courants ; le code doit compiler **sans aucun avertissement** |
 | `-Wvla` | signale `int t[n]` : les tableaux de taille variable sont interdits ici |
 | `-std=c99` | standard C99 strict |
 | `-g` | numéros de lignes pour valgrind |
