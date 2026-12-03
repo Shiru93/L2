@@ -1,6 +1,8 @@
 # TP6 bis : entrées-sorties bas niveau
 
-> Miroir du **TP6** · cours §6 · sur machine · 1 h 30 · [corrigé](corrige.md)
+> Miroir du **TP6** · résumé §6 · sur machine · 1 h 30 · [corrigé](corrige.md)
+>
+> 📖 À lire avant : [cours 6](../cours/cours06.md)
 
 Compiler avec `gcc -Wall -Wvla -std=gnu99 -g -pthread prog.c -o prog`. **Teste tous les appels système.**
 

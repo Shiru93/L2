@@ -1,6 +1,8 @@
 # TD7 bis : tubes et dup2
 
-> Miroir du **TD7** · cours §7 · sur papier · 1 h 15 · [corrigé](corrige.md)
+> Miroir du **TD7** · résumé §7 · sur papier · 1 h 15 · [corrigé](corrige.md)
+>
+> 📖 À lire avant : [cours 7](../cours/cours07.md)
 
 ## Exercice 1 : six comportements
 

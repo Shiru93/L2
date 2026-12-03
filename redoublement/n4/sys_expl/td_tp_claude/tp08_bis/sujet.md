@@ -1,6 +1,8 @@
 # TP8 bis : couche transport, sur une seule machine
 
-> Miroir du **TP8** · cours §8 · sur machine · 1 h 15 · [corrigé](corrige.md)
+> Miroir du **TP8** · résumé §8 · sur machine · 1 h 15 · [corrigé](corrige.md)
+>
+> 📖 À lire avant : [cours 8](../cours/cours08.md)
 
 Tout se fait **en local**, avec plusieurs terminaux. Note tes **prédictions** avant chaque commande.
 

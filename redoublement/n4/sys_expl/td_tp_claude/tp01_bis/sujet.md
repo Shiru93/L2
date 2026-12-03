@@ -1,6 +1,8 @@
 # TP1 bis : fork et wait
 
-> Miroir du **TP1 et TP1+** · cours §3 · sur machine · 1 h 30 · [corrigé](corrige.md)
+> Miroir du **TP1 et TP1+** · résumé §3 · sur machine · 1 h 30 · [corrigé](corrige.md)
+>
+> 📖 À lire avant : [cours 1](../cours/cours01.md)
 
 Compiler avec `gcc -Wall -Wvla -std=gnu99 -g -pthread prog.c -o prog`. **Teste tous les appels système.**
 

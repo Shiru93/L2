@@ -1,6 +1,8 @@
 # TD4 bis : sémaphores
 
-> Miroir du **TD4** · cours §5 · sur papier · 1 h 30 · [corrigé](corrige.md)
+> Miroir du **TD4** · résumé §5 · sur papier · 1 h 30 · [corrigé](corrige.md)
+>
+> 📖 À lire avant : [cours 4](../cours/cours04.md)
 
 ## Exercice 1 : ping-pong
 

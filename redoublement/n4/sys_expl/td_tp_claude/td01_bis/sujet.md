@@ -1,6 +1,8 @@
 # TD1 bis : processus, fork, wait
 
-> Miroir du **TD1** · cours §3 · sur papier · 1 h 15 · [corrigé](corrige.md)
+> Miroir du **TD1** · résumé §3 · sur papier · 1 h 15 · [corrigé](corrige.md)
+>
+> 📖 À lire avant : [cours 1](../cours/cours01.md)
 
 ## Exercice 1 : le petit déjeuner
 

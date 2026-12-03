@@ -1,6 +1,8 @@
 # TD8 bis : bits et boutisme
 
-> Miroir du **TD8** · cours §1 · sur papier · 1 h · [corrigé](corrige.md)
+> Miroir du **TD8** · résumé §1 · sur papier · 1 h · [corrigé](corrige.md)
+>
+> 📖 À lire avant : [cours 8](../cours/cours08.md)
 
 Opérateurs autorisés : `>> << & | ^ ~` et des constantes. `uint32_t n` est initialisée.
 

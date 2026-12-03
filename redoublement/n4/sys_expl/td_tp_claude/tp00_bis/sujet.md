@@ -1,6 +1,8 @@
 # TP0 bis : arguments, environnement, répertoires, realloc
 
-> Miroir du **TP0** (et cours §6) · sur machine · 1 h 30 · [corrigé](corrige.md)
+> Miroir du **TP0** (et résumé §6) · sur machine · 1 h 30 · [corrigé](corrige.md)
+>
+> 📖 À lire avant : [cours 0](../cours/cours00.md)
 
 Compiler avec `gcc -Wall -Wvla -std=gnu99 -g -pthread prog.c -o prog`. **Teste tous les appels système.**
 

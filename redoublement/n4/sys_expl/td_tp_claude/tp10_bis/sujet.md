@@ -1,6 +1,8 @@
 # TP10 bis : TCP, threads et poll
 
-> Miroir du **TP10** · cours §9 · sur machine · 4 h, plusieurs séances · [corrigé](corrige.md)
+> Miroir du **TP10** · résumé §9 · sur machine · 4 h, plusieurs séances · [corrigé](corrige.md)
+>
+> 📖 À lire avant : [cours 10](../cours/cours10.md)
 
 Compiler avec `gcc -Wall -Wvla -std=gnu99 -g -pthread prog.c -o prog`. **Teste tous les appels système.**
 

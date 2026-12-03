@@ -3,3 +3,5 @@
 !*.c
 !*.h
 !*.txt
+cours/exemples/*
+!*.c

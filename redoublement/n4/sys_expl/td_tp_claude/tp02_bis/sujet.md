@@ -1,6 +1,8 @@
 # TP2 bis : fork, wait et exec
 
-> Miroir du **TP2** · cours §3 · sur machine · 2 h · [corrigé](corrige.md)
+> Miroir du **TP2** · résumé §3 · sur machine · 2 h · [corrigé](corrige.md)
+>
+> 📖 À lire avant : [cours 2](../cours/cours02.md)
 
 Compiler avec `gcc -Wall -Wvla -std=gnu99 -g -pthread prog.c -o prog`. **Teste tous les appels système.**
 

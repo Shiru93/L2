@@ -1,6 +1,8 @@
 # TP5 bis : synchronisation
 
-> Miroir du **TP5** · cours §5 · sur machine · 3 h · [corrigé](corrige.md)
+> Miroir du **TP5** · résumé §5 · sur machine · 3 h · [corrigé](corrige.md)
+>
+> 📖 À lire avant : [cours 5](../cours/cours05.md)
 
 Compiler avec `gcc -Wall -Wvla -std=gnu99 -g -pthread prog.c -o prog`. **Teste tous les appels système.**
 

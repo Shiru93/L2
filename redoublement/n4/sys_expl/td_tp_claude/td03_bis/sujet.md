@@ -1,6 +1,8 @@
 # TD3 bis : threads
 
-> Miroir du **TD3** · cours §4 · sur papier · 1 h 15 · [corrigé](corrige.md)
+> Miroir du **TD3** · résumé §4 · sur papier · 1 h 15 · [corrigé](corrige.md)
+>
+> 📖 À lire avant : [cours 3](../cours/cours03.md)
 
 ## Exercice 1 : trois façons de passer des données
 

@@ -1,6 +1,8 @@
 # TP7 bis : tubes et redirections
 
-> Miroir du **TP7** · cours §7 · sur machine · 2 h · [corrigé](corrige.md)
+> Miroir du **TP7** · résumé §7 · sur machine · 2 h · [corrigé](corrige.md)
+>
+> 📖 À lire avant : [cours 7](../cours/cours07.md)
 
 Compiler avec `gcc -Wall -Wvla -std=gnu99 -g -pthread prog.c -o prog`. **Teste tous les appels système.**
 

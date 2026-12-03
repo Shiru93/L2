@@ -1,6 +1,8 @@
 # TD2 bis : exec et statuts
 
-> Miroir du **TD2** · cours §3 · sur papier · 1 h · [corrigé](corrige.md)
+> Miroir du **TD2** · résumé §3 · sur papier · 1 h · [corrigé](corrige.md)
+>
+> 📖 À lire avant : [cours 2](../cours/cours02.md)
 
 ## Exercice 1 : echo à deux voix
 

@@ -1,6 +1,8 @@
 # TP3 bis : threads et parallélisme
 
-> Miroir du **TP3** · cours §4 · sur machine · 2 h · [corrigé](corrige.md)
+> Miroir du **TP3** · résumé §4 · sur machine · 2 h · [corrigé](corrige.md)
+>
+> 📖 À lire avant : [cours 3](../cours/cours03.md)
 
 Compiler avec `gcc -Wall -Wvla -std=gnu99 -g -pthread prog.c -o prog`. **Teste tous les appels système.**
 

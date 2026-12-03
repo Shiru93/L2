@@ -1,6 +1,8 @@
 # TD10 bis : protocoles sur TCP, poll
 
-> Miroir du **TD10** · cours §9 · sur papier · 1 h 30 · [corrigé](corrige.md)
+> Miroir du **TD10** · résumé §9 · sur papier · 1 h 30 · [corrigé](corrige.md)
+>
+> 📖 À lire avant : [cours 10](../cours/cours10.md)
 
 ## Exercice 1 : où s'arrête le message ?
 

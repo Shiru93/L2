@@ -1,6 +1,8 @@
 # TP4 bis : sémaphores
 
-> Miroir du **TP4** · cours §5 · sur machine · 1 h 30 · [corrigé](corrige.md)
+> Miroir du **TP4** · résumé §5 · sur machine · 1 h 30 · [corrigé](corrige.md)
+>
+> 📖 À lire avant : [cours 4](../cours/cours04.md)
 
 Compiler avec `gcc -Wall -Wvla -std=gnu99 -g -pthread prog.c -o prog`. **Teste tous les appels système.**
 

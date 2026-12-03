@@ -1,6 +1,8 @@
 # TD9 bis : UDP et sérialisation
 
-> Miroir du **TD9** · cours §8-9 · sur papier · 1 h 30 · [corrigé](corrige.md)
+> Miroir du **TD9** · résumé §8-9 · sur papier · 1 h 30 · [corrigé](corrige.md)
+>
+> 📖 À lire avant : [cours 9](../cours/cours09.md)
 
 ## Exercice 1 : le protocole DÉ
 

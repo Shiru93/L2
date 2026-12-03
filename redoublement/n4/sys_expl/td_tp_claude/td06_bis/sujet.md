@@ -1,6 +1,8 @@
 # TD6 bis : lire et écrire des octets
 
-> Miroir du **TD6** · cours §6 · sur papier · 1 h 15 · [corrigé](corrige.md)
+> Miroir du **TD6** · résumé §6 · sur papier · 1 h 15 · [corrigé](corrige.md)
+>
+> 📖 À lire avant : [cours 6](../cours/cours06.md)
 
 Seuls `read` et `write` sont autorisés, pas stdio. `EOF` vaut −1, et `isspace` de `<ctype.h>` est disponible.
 

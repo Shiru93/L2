@@ -1,6 +1,8 @@
 # TD5 bis : problèmes de synchronisation
 
-> Miroir du **TD5** · cours §5 · sur papier · 1 h 30 · [corrigé](corrige.md)
+> Miroir du **TD5** · résumé §5 · sur papier · 1 h 30 · [corrigé](corrige.md)
+>
+> 📖 À lire avant : [cours 5](../cours/cours05.md)
 
 ## Exercice 1 : le télésiège
 

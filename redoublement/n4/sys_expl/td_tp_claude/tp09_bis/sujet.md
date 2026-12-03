@@ -1,6 +1,8 @@
 # TP9 bis : UDP et protocoles applicatifs
 
-> Miroir du **TP9** · cours §8 · sur machine · 2 h 30 · [corrigé](corrige.md)
+> Miroir du **TP9** · résumé §8 · sur machine · 2 h 30 · [corrigé](corrige.md)
+>
+> 📖 À lire avant : [cours 9](../cours/cours09.md)
 
 Compiler avec `gcc -Wall -Wvla -std=gnu99 -g -pthread prog.c -o prog`. **Teste tous les appels système.**
 
